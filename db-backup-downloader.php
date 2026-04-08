@@ -28,6 +28,25 @@ function db_backup_downloader_menu() {
     );
 }
 add_action('admin_menu', 'db_backup_downloader_menu');
+add_action('admin_head', 'db_backup_downloader_menu_icon_style');
+
+function db_backup_downloader_menu_icon_style() {
+    ?>
+    <style>
+        #adminmenu #toplevel_page_db-backup-downloader .wp-menu-image img {
+            opacity: .65;
+            filter: grayscale(100%) brightness(90%);
+            transition: opacity .15s ease-in-out, filter .15s ease-in-out;
+        }
+        #adminmenu #toplevel_page_db-backup-downloader:hover .wp-menu-image img,
+        #adminmenu #toplevel_page_db-backup-downloader.current .wp-menu-image img,
+        #adminmenu #toplevel_page_db-backup-downloader.wp-has-current-submenu .wp-menu-image img {
+            opacity: 1;
+            filter: grayscale(0%) brightness(112%);
+        }
+    </style>
+    <?php
+}
 
 // Handle the backup download
 function handle_db_backup_download() {
